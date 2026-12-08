@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DayVez!!" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>DayVez!!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header {
+      text-align: center;
+      padding: 10px 8px 14px;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-icon-img {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+      border: 3px solid #FFFFFF;
+      display: block;
+      object-fit: cover;
+    }
+
+    .header-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #1E3A8A;
+      margin: 0;
+    }
+
+    .header-subtitle {
+      font-size: 18px;
+      color: #475569;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 6px 0 12px;
+    }
+
+    .big-card {
+      border: none;
+      border-radius: 20px;
+      padding: 20px 16px;
+      color: #FFFFFF;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+      text-decoration: none;
+    }
+
+    .card-blue { background-color: #1E40AF; }
+    .card-green { background-color: #065F46; }
+    .card-orange { background-color: #9A3412; }
+    .card-red { background-color: #991B1B; }
+
+    .card-icon {
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .card-hint {
+      font-size: 16px;
+      color: #E2E8F0;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .detail-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .detail-label {
+      font-size: 20px;
+      font-weight: 800;
+      color: #475569;
+      text-align: center;
+      margin: 6px 0 0;
+    }
+
+    .info-box {
+      background-color: #FFFFFF;
+      border-radius: 24px;
+      padding: 24px 20px;
+      border: 3px solid #CBD5E1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .huge-text {
+      font-size: 28px;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .medium-text {
+      font-size: 21px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .divider {
+      height: 2px;
+      background-color: #E2E8F0;
+      width: 80%;
+      margin: 14px 0;
+    }
+
+    .badge {
+      font-size: 19px;
+      font-weight: 900;
+      color: #FFFFFF;
+      background-color: #9A3412;
+      padding: 8px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .note-box {
+      font-size: 19px;
+      font-weight: 700;
+      color: #B45309;
+      background-color: #FEF3C7;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    .secret-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 6px;
+    }
+
+    .secret-card {
+      background-color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px;
+      border: 3px solid #065F46;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .secret-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #065F46;
+      margin-bottom: 6px;
+    }
+
+    .secret-value {
+      font-size: 38px;
+      font-weight: 900;
+      color: #0F172A;
+      margin: 10px 0;
+      word-break: break-word;
+    }
+
+    .pin-hidden {
+      font-size: 42px;
+      font-weight: 900;
+      color: #94A3B8;
+      margin: 8px 0;
+    }
+
+    .timer-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: #DC2626;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 20px 16px;
+      font-size: 21px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      margin-top: 10px;
+    }
+
+    .btn-primary { background-color: #1D4ED8; color: #FFFFFF; }
+    .btn-green { background-color: #065F46; color: #FFFFFF; }
+    .btn-dark { background-color: #374151; color: #FFFFFF; }
+    .btn-secondary {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #D97706;
+      font-size: 18px;
+      padding: 15px 14px;
+    }
+    .btn-back {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      border: 2px solid #94A3B8;
+    }
+
+    .edit-view { padding-bottom: 40px; }
+    .edit-title { font-size: 24px; font-weight: 900; margin: 0 0 6px; }
+    .edit-sub { font-size: 15px; color: #475569; margin: 0 0 16px; }
+    .section-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #1E40AF;
+      margin: 22px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #CBD5E1;
+    }
+    .group-box {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .field-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1E293B;
+      margin: 10px 0 4px;
+    }
+    .input {
+      width: 100%;
+      padding: 12px;
+      font-size: 17px;
+      border: 1.5px solid #94A3B8;
+      border-radius: 10px;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .btn-add {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #1D4ED8;
+      background-color: #EFF6FF;
+      border: 1.5px solid #3B82F6;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #DC2626;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+      padding: 4px 0;
+    }
+    .btn-save {
+      width: 100%;
+      padding: 18px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+      background-color: #059669;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 24px;
+    }
+    .btn-cancel {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #64748B;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app"></div>
+  <div id="toast" class="toast" style="display: none;"></div>
+
+  <script>
+    const STORAGE_KEY = "dayvez_app_data_v1";
+
+    const ICON_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\"><defs><linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#8AD7E2\"/><stop offset=\"100%\" stop-color=\"#BBE8EF\"/></linearGradient><clipPath id=\"squircle\"><rect x=\"0\" y=\"0\" width=\"512\" height=\"512\" rx=\"115\" ry=\"115\"/></clipPath></defs><g clip-path=\"url(#squircle)\"><rect width=\"512\" height=\"512\" fill=\"url(#bgGrad)\"/><path d=\"M268 78 C268 65 251 58 242 68 C233 58 216 65 216 78 C216 95 242 110 242 110 C242 110 268 95 268 78 Z\" fill=\"#F06A63\"/><circle cx=\"355\" cy=\"215\" r=\"78\" fill=\"#E6EAEF\" stroke=\"#5B6773\" stroke-width=\"4\"/><circle cx=\"410\" cy=\"245\" r=\"34\" fill=\"#E6EAEF\" stroke=\"#5B6773\" stroke-width=\"4\"/><path d=\"M235 512 C235 395 275 360 352 360 C430 360 475 395 485 512 Z\" fill=\"#EA7B6D\" stroke=\"#6E3B35\" stroke-width=\"4\"/><rect x=\"328\" y=\"315\" width=\"44\" height=\"55\" rx=\"16\" fill=\"#F5C5A8\" stroke=\"#6E4735\" stroke-width=\"4\"/><g fill=\"#FFFDF9\" stroke=\"#6E4735\" stroke-width=\"3\"><circle cx=\"294\" cy=\"366\" r=\"10\"/><circle cx=\"305\" cy=\"383\" r=\"10\"/><circle cx=\"322\" cy=\"395\" r=\"10\"/><circle cx=\"342\" cy=\"401\" r=\"10\"/><circle cx=\"363\" cy=\"399\" r=\"10\"/><circle cx=\"382\" cy=\"390\" r=\"10\"/><circle cx=\"397\" cy=\"376\" r=\"10\"/><circle cx=\"406\" cy=\"360\" r=\"10\"/></g><ellipse cx=\"424\" cy=\"262\" rx=\"14\" ry=\"20\" fill=\"#F5C5A8\" stroke=\"#6E4735\" stroke-width=\"4\"/><circle cx=\"424\" cy=\"278\" r=\"8\" fill=\"#FFFDF9\" stroke=\"#6E4735\" stroke-width=\"3\"/><path d=\"M276 235 C276 175 422 175 422 245 C422 308 388 338 348 338 C306 338 276 304 276 235 Z\" fill=\"#F9CEB4\" stroke=\"#6E4735\" stroke-width=\"4\"/><path d=\"M272 232 C270 165 345 142 405 168 C435 182 440 218 424 235 C412 204 385 190 352 192 C322 194 295 212 272 232 Z\" fill=\"#F2F5F8\" stroke=\"#5B6773\" stroke-width=\"4\"/><path d=\"M300 226 Q315 218 328 224\" fill=\"none\" stroke=\"#7B8794\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M362 222 Q376 215 390 222\" fill=\"none\" stroke=\"#7B8794\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M303 246 Q315 234 327 246\" fill=\"none\" stroke=\"#4A3528\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M364 244 Q376 232 388 244\" fill=\"none\" stroke=\"#4A3528\" stroke-width=\"5\" stroke-linecap=\"round\"/><ellipse cx=\"304\" cy=\"268\" rx=\"14\" ry=\"8\" fill=\"#F29B8E\" opacity=\"0.55\"/><ellipse cx=\"388\" cy=\"266\" rx=\"14\" ry=\"8\" fill=\"#F29B8E\" opacity=\"0.55\"/><path d=\"M346 244 Q340 264 351 267\" fill=\"none\" stroke=\"#6E4735\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M316 284 Q348 318 380 282 Z\" fill=\"#C94A4A\" stroke=\"#6E352C\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M321 285 Q348 294 375 284\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"315\" cy=\"248\" r=\"24\" fill=\"none\" stroke=\"#5C4438\" stroke-width=\"4.5\"/><circle cx=\"376\" cy=\"246\" r=\"24\" fill=\"none\" stroke=\"#5C4438\" stroke-width=\"4.5\"/><path d=\"M339 247 Q346 242 352 247\" fill=\"none\" stroke=\"#5C4438\" stroke-width=\"4.5\"/><line x1=\"400\" y1=\"246\" x2=\"422\" y2=\"242\" stroke=\"#5C4438\" stroke-width=\"4\"/><ellipse cx=\"90\" cy=\"248\" rx=\"16\" ry=\"24\" fill=\"#F2C0A2\" stroke=\"#6E4735\" stroke-width=\"4\"/><path d=\"M22 512 C28 380 80 342 168 342 C245 342 282 380 288 512 Z\" fill=\"#4B79A8\" stroke=\"#2D4A68\" stroke-width=\"4\"/><polygon points=\"122,344 172,418 222,344 196,332 146,332\" fill=\"#DCE9F5\" stroke=\"#3E5C7A\" stroke-width=\"4\"/><polygon points=\"122,344 148,386 170,362\" fill=\"#FFFFFF\" stroke=\"#3E5C7A\" stroke-width=\"3.5\"/><polygon points=\"222,344 196,386 172,362\" fill=\"#FFFFFF\" stroke=\"#3E5C7A\" stroke-width=\"3.5\"/><circle cx=\"172\" cy=\"458\" r=\"9\" fill=\"#3B5B7C\" stroke=\"#22374D\" stroke-width=\"3\"/><rect x=\"142\" y=\"298\" width=\"58\" height=\"54\" rx=\"18\" fill=\"#F2C0A2\" stroke=\"#6E4735\" stroke-width=\"4\"/><path d=\"M94 218 C94 142 254 142 254 224 C254 298 214 328 172 328 C128 328 94 294 94 218 Z\" fill=\"#F6C8AC\" stroke=\"#6E4735\" stroke-width=\"4\"/><path d=\"M88 216 C84 140 142 118 198 126 C242 132 264 168 258 212 C248 176 218 158 176 158 C134 158 106 180 88 216 Z\" fill=\"#F2F5F8\" stroke=\"#5B6773\" stroke-width=\"4\"/><path d=\"M118 202 Q136 192 152 200\" fill=\"none\" stroke=\"#E6EAEF\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M118 202 Q136 192 152 200\" fill=\"none\" stroke=\"#6E7A85\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M192 200 Q208 192 226 202\" fill=\"none\" stroke=\"#E6EAEF\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M192 200 Q208 192 226 202\" fill=\"none\" stroke=\"#6E7A85\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M123 226 Q137 212 151 226\" fill=\"none\" stroke=\"#4A3528\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><path d=\"M195 226 Q209 212 223 226\" fill=\"none\" stroke=\"#4A3528\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><path d=\"M172 224 Q164 250 178 254\" fill=\"none\" stroke=\"#6E4735\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M128 276 C138 256 164 256 173 266 C182 256 208 256 218 276 C202 284 184 280 173 274 C162 280 144 284 128 276 Z\" fill=\"#F5F7FA\" stroke=\"#5B6773\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M150 292 Q173 305 196 292\" fill=\"none\" stroke=\"#6E4735\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><circle cx=\"137\" cy=\"228\" r=\"27\" fill=\"none\" stroke=\"#5C4438\" stroke-width=\"5\"/><circle cx=\"209\" cy=\"228\" r=\"27\" fill=\"none\" stroke=\"#5C4438\" stroke-width=\"5\"/><path d=\"M164 227 Q173 221 182 227\" fill=\"none\" stroke=\"#5C4438\" stroke-width=\"5\"/><line x1=\"92\" y1=\"224\" x2=\"110\" y2=\"227\" stroke=\"#5C4438\" stroke-width=\"4.5\"/><line x1=\"236\" y1=\"227\" x2=\"252\" y2=\"224\" stroke=\"#5C4438\" stroke-width=\"4.5\"/></g></svg>";
+    const SVG_DATA_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(ICON_SVG);
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function pad2(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+
+    function getTomorrowISO() {
+      const d = new Date(Date.now() + 86400000);
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+
+    function formatFriendlyDate(dateISO) {
+      if (!dateISO) return "";
+      if (dateISO === getTodayISO()) return "OGGI";
+      if (dateISO === getTomorrowISO()) return "DOMANI";
+      const parts = dateISO.split("-");
+      if (parts.length === 3) return parts[2] + "/" + parts[1] + "/" + parts[0];
+      return dateISO;
+    }
+
+    const DEFAULT_DATA = {
+      addressStreet: "Via Emilia Levante 120, Bologna",
+      addressDetails: "Scala B, Piano 2 - Citofono: Rossi",
+      contactName: "Marco (Figlio)",
+      contactPhone: "+393331234567",
+      secrets: [
+        { id: "s1", label: "Bancomat BancoPosta", value: "4829" },
+        { id: "s2", label: "Codice Fiscale", value: "RSSMRA45A01A944X" }
+      ],
+      appointments: [
+        {
+          id: "a1",
+          title: "Visita Cardiologica",
+          dateISO: getTomorrowISO(),
+          time: "15:30",
+          place: "Poliambulatorio San Lazzaro, Amb. 4",
+          notes: "Portare impegnativa e tessera sanitaria"
+        }
+      ]
+    };
+
+    const appState = {
+      data: loadStoredData(),
+      screen: "HOME",
+      unlockedId: null,
+      countdown: 15,
+      showAllAppointments: false,
+      draft: null
+    };
+
+    let countdownTimer = null;
+    let longPressTimer = null;
+
+    function loadStoredData() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneData(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          addressStreet: parsed.addressStreet || DEFAULT_DATA.addressStreet,
+          addressDetails: parsed.addressDetails || DEFAULT_DATA.addressDetails,
+          contactName: parsed.contactName || DEFAULT_DATA.contactName,
+          contactPhone: parsed.contactPhone || DEFAULT_DATA.contactPhone,
+          secrets: Array.isArray(parsed.secrets) ? parsed.secrets : cloneData(DEFAULT_DATA.secrets),
+          appointments: Array.isArray(parsed.appointments) ? parsed.appointments : cloneData(DEFAULT_DATA.appointments)
+        };
+      } catch (e) {
+        return cloneData(DEFAULT_DATA);
+      }
+    }
+
+    function saveStoredData(newData) {
+      appState.data = newData;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(newData));
+        showToast("Dati salvati sul dispositivo");
+      } catch (e) {
+        showToast("Impossibile salvare in memoria");
+      }
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = message;
+      el.style.display = "block";
+      clearTimeout(el._hideTimer);
+      el._hideTimer = setTimeout(function () {
+        el.style.display = "none";
+      }, 2200);
+    }
+
+    function stopSpeech() {
+      try {
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
+    function speakItalian(text) {
+      stopSpeech();
+      try {
+        if (!window.speechSynthesis) {
+          showToast("Lettura vocale non disponibile");
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "it-IT";
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("Errore lettura vocale");
+      }
+    }
+
+    function clearSecretTimer() {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+    }
+
+    function startSecretTimer(id) {
+      clearSecretTimer();
+      appState.unlockedId = id;
+      appState.countdown = 15;
+      renderApp();
+      countdownTimer = setInterval(function () {
+        appState.countdown -= 1;
+        if (appState.countdown <= 0) {
+          clearSecretTimer();
+          appState.unlockedId = null;
+        }
+        renderApp();
+      }, 1000);
+    }
+
+    function hideSecretNow() {
+      clearSecretTimer();
+      appState.unlockedId = null;
+      renderApp();
+    }
+
+    function getUpcomingAppointments() {
+      const today = getTodayISO();
+      return (appState.data.appointments || [])
+        .filter(function (a) { return (a.dateISO || "") >= today; })
+        .sort(function (a, b) {
+          const ka = (a.dateISO || "") + " " + (a.time || "");
+          const kb = (b.dateISO || "") + " " + (b.time || "");
+          return ka.localeCompare(kb);
+        });
+    }
+
+    function goTo(screenName) {
+      stopSpeech();
+      if (appState.unlockedId && screenName !== "SECRETS") {
+        clearSecretTimer();
+        appState.unlockedId = null;
+      }
+      if (screenName === "APPOINTMENTS") {
+        appState.showAllAppointments = false;
+      }
+      if (screenName === "EDIT") {
+        appState.draft = cloneData(appState.data);
+      } else {
+        appState.draft = null;
+      }
+      appState.screen = screenName;
+      renderApp();
+      window.scrollTo(0, 0);
+    }
+
+    function makeEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (typeof text === "string") el.textContent = text;
+      return el;
+    }
+
+    function makeBackButton() {
+      const btn = makeEl("button", "btn btn-back", "⬅ TORNA ALL'INIZIO");
+      btn.type = "button";
+      btn.addEventListener("click", function () { goTo("HOME"); });
+      return btn;
+    }
+
+    function renderHomeView(container) {
+      const header = makeEl("div", "header");
+      const iconImg = makeEl("img", "app-icon-img");
+      iconImg.src = SVG_DATA_URI;
+      iconImg.alt = "DayVez!!";
+      const title = makeEl("h1", "header-title", "DayVez!!");
+      const subtitle = makeEl("p", "header-subtitle", "Tocca ciò che ti serve");
+      header.appendChild(iconImg);
+      header.appendChild(title);
+      header.appendChild(subtitle);
+
+      const startLongPress = function () {
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(function () { goTo("EDIT"); }, 2200);
+      };
+      const cancelLongPress = function () { clearTimeout(longPressTimer); };
+      header.addEventListener("mousedown", startLongPress);
+      header.addEventListener("touchstart", startLongPress, { passive: true });
+      header.addEventListener("mouseup", cancelLongPress);
+      header.addEventListener("mouseleave", cancelLongPress);
+      header.addEventListener("touchend", cancelLongPress);
+      header.addEventListener("touchcancel", cancelLongPress);
+
+      const grid = makeEl("div", "grid");
+
+      const cardAddr = makeEl("button", "big-card card-blue");
+      cardAddr.type = "button";
+      cardAddr.appendChild(makeEl("span", "card-icon", "🏠"));
+      cardAddr.appendChild(makeEl("span", "card-title", "IL MIO INDIRIZZO"));
+      cardAddr.appendChild(makeEl("span", "card-hint", "Via, piano e citofono"));
+      cardAddr.addEventListener("click", function () { goTo("ADDRESS"); });
+
+      const cardSec = makeEl("button", "big-card card-green");
+      cardSec.type = "button";
+      cardSec.appendChild(makeEl("span", "card-icon", "💳"));
+      cardSec.appendChild(makeEl("span", "card-title", "CODICI E TESSERE"));
+      cardSec.appendChild(makeEl("span", "card-hint", "Protetti con nascondimento"));
+      cardSec.addEventListener("click", function () { goTo("SECRETS"); });
+
+      const upcoming = getUpcomingAppointments();
+      const nextApp = upcoming[0];
+      const appHint = nextApp
+        ? formatFriendlyDate(nextApp.dateISO) + " ore " + (nextApp.time || "")
+        : "Nessun impegno in programma";
+
+      const cardApp = makeEl("button", "big-card card-orange");
+      cardApp.type = "button";
+      cardApp.appendChild(makeEl("span", "card-icon", "📅"));
+      cardApp.appendChild(makeEl("span", "card-title", "APPUNTAMENTI"));
+      cardApp.appendChild(makeEl("span", "card-hint", appHint));
+      cardApp.addEventListener("click", function () { goTo("APPOINTMENTS"); });
+
+      const cleanPhone = (appState.data.contactPhone || "").replace(/\s+/g, "");
+      const cardCall = makeEl("a", "big-card card-red");
+      cardCall.href = "tel:" + cleanPhone;
+      cardCall.appendChild(makeEl("span", "card-icon", "📞"));
+      cardCall.appendChild(makeEl("span", "card-title", "CHIAMA " + (appState.data.contactName || "AIUTO").toUpperCase()));
+      cardCall.appendChild(makeEl("span", "card-hint", "Tocca per telefonare subito"));
+
+      grid.appendChild(cardAddr);
+      grid.appendChild(cardSec);
+      grid.appendChild(cardApp);
+      grid.appendChild(cardCall);
+
+      container.appendChild(header);
+      container.appendChild(grid);
+    }
+
+    function renderAddressView(container) {
+      const view = makeEl("div", "detail-view");
+      view.appendChild(makeEl("p", "detail-label", "IL MIO INDIRIZZO DI CASA"));
+
+      const box = makeEl("div", "info-box");
+      box.appendChild(makeEl("p", "huge-text", appState.data.addressStreet || ""));
+      box.appendChild(makeEl("div", "divider"));
+      box.appendChild(makeEl("p", "medium-text", appState.data.addressDetails || ""));
+      view.appendChild(box);
+
+      const bottom = makeEl("div");
+      const speakBtn = makeEl("button", "btn btn-primary", "🔊 LEGGI AD ALTA VOCE");
+      speakBtn.type = "button";
+      speakBtn.addEventListener("click", function () {
+        speakItalian("Il mio indirizzo è: " + appState.data.addressStreet + ". " + appState.data.addressDetails);
+      });
+      bottom.appendChild(speakBtn);
+      bottom.appendChild(makeBackButton());
+      view.appendChild(bottom);
+
+      container.appendChild(view);
+    }
+
+    function renderSecretsView(container) {
+      const view = makeEl("div", "detail-view");
+      view.appendChild(makeEl("p", "detail-label", "CODICI E DOCUMENTI PROTETTI"));
+
+      const list = makeEl("div", "secret-list");
+      const secrets = appState.data.secrets || [];
+
+      if (secrets.length === 0) {
+        const emptyBox = makeEl("div", "info-box");
+        emptyBox.appendChild(makeEl("p", "medium-text", "Nessun codice inserito"));
+        list.appendChild(emptyBox);
+      } else {
+        secrets.forEach(function (item) {
+          const card = makeEl("div", "secret-card");
+          card.appendChild(makeEl("div", "secret-title", (item.label || "CODICE").toUpperCase()));
+
+          if (appState.unlockedId === item.id) {
+            const val = item.value || "";
+            const displayVal = val.length <= 6 ? val.split("").join("  ") : val;
+            card.appendChild(makeEl("div", "secret-value", displayVal));
+            card.appendChild(makeEl("div", "timer-text", "Si nasconde tra " + appState.countdown + " secondi"));
+
+            const hideBtn = makeEl("button", "btn btn-dark", "🙈 NASCONDI SUBITO");
+            hideBtn.type = "button";
+            hideBtn.addEventListener("click", hideSecretNow);
+            card.appendChild(hideBtn);
+          } else {
+            card.appendChild(makeEl("div", "pin-hidden", "•  •  •  •"));
+            const showBtn = makeEl("button", "btn btn-green", "🔓 MOSTRA CODICE");
+            showBtn.type = "button";
+            showBtn.addEventListener("click", function () { startSecretTimer(item.id); });
+            card.appendChild(showBtn);
+          }
+          list.appendChild(card);
+        });
+      }
+
+      view.appendChild(list);
+      view.appendChild(makeBackButton());
+      container.appendChild(view);
+    }
+
+    function renderAppointmentsView(container) {
+      const view = makeEl("div", "detail-view");
+      view.appendChild(
+        makeEl("p", "detail-label", appState.showAllAppointments ? "TUTTI I PROSSIMI IMPEGNI" : "PROSSIMO APPUNTAMENTO")
+      );
+
+      const list = makeEl("div", "secret-list");
+      const upcoming = getUpcomingAppointments();
+      const visible = appState.showAllAppointments ? upcoming : upcoming.slice(0, 1);
+
+      if (visible.length === 0) {
+        const emptyBox = makeEl("div", "info-box");
+        emptyBox.appendChild(makeEl("p", "huge-text", "Nessun appuntamento in programma"));
+        list.appendChild(emptyBox);
+      } else {
+        visible.forEach(function (app) {
+          const box = makeEl("div", "info-box");
+          box.appendChild(makeEl("div", "badge", formatFriendlyDate(app.dateISO) + " • ORE " + (app.time || "")));
+          box.appendChild(makeEl("p", "huge-text", app.title || ""));
+          box.appendChild(makeEl("div", "divider"));
+          box.appendChild(makeEl("p", "medium-text", "📍 " + (app.place || "")));
+          if (app.notes) {
+            box.appendChild(makeEl("div", "note-box", "📝 " + app.notes));
+          }
+          const speakBtn = makeEl("button", "btn btn-primary", "🔊 LEGGI AD ALTA VOCE");
+          speakBtn.type = "button";
+          speakBtn.addEventListener("click", function () {
+            speakItalian(
+              "Appuntamento " + formatFriendlyDate(app.dateISO) + " alle " + (app.time || "") + ": " + (app.title || "") + ". Presso " + (app.place || "") + ". " + (app.notes || "")
+            );
+          });
+          box.appendChild(speakBtn);
+          list.appendChild(box);
+        });
+      }
+
+      view.appendChild(list);
+
+      const bottom = makeEl("div");
+      if (upcoming.length > 1) {
+        const toggleText = appState.showAllAppointments
+          ? "MOSTRA SOLO IL PROSSIMO"
+          : "VEDI ANCHE I SUCCESSIVI (" + (upcoming.length - 1) + ")";
+        const toggleBtn = makeEl("button", "btn btn-secondary", toggleText);
+        toggleBtn.type = "button";
+        toggleBtn.addEventListener("click", function () {
+          appState.showAllAppointments = !appState.showAllAppointments;
+          renderApp();
+        });
+        bottom.appendChild(toggleBtn);
+      }
+      bottom.appendChild(makeBackButton());
+      view.appendChild(bottom);
+
+      container.appendChild(view);
+    }
+
+    function addLabeledInput(parent, labelText, inputType, value, onChangeFn) {
+      parent.appendChild(makeEl("label", "field-label", labelText));
+      const inp = makeEl("input", "input");
+      inp.type = inputType;
+      inp.value = value || "";
+      inp.addEventListener("input", function (ev) { onChangeFn(ev.target.value); });
+      parent.appendChild(inp);
+    }
+
+    function renderEditView(container) {
+      const d = appState.draft;
+      const view = makeEl("div", "edit-view");
+
+      view.appendChild(makeEl("h2", "edit-title", "⚙️ Area Modifica / Familiare"));
+      view.appendChild(
+        makeEl("p", "edit-sub", "Aggiorna i dati qui sotto e tocca Salva. Nella schermata principale l'utente vedrà solo pulsanti grandi.")
+      );
+
+      view.appendChild(makeEl("div", "section-title", "1. Casa e Contatto Rapido"));
+      addLabeledInput(view, "Indirizzo (Via, Civico, Città)", "text", d.addressStreet, function (v) { d.addressStreet = v; });
+      addLabeledInput(view, "Dettagli casa (Scala, Piano, Citofono)", "text", d.addressDetails, function (v) { d.addressDetails = v; });
+      addLabeledInput(view, "Nome Contatto Chiamata", "text", d.contactName, function (v) { d.contactName = v; });
+      addLabeledInput(view, "Numero Telefono", "tel", d.contactPhone, function (v) { d.contactPhone = v; });
+
+      view.appendChild(makeEl("div", "section-title", "2. Codici e Tessere"));
+      d.secrets.forEach(function (sec, idx) {
+        const group = makeEl("div", "group-box");
+        addLabeledInput(group, "Nome tessera o codice #" + (idx + 1), "text", sec.label, function (v) { sec.label = v; });
+        addLabeledInput(group, "Codice o valore", "text", sec.value, function (v) { sec.value = v; });
+        if (d.secrets.length > 1) {
+          const delBtn = makeEl("button", "btn-remove", "🗑️ Elimina codice");
+          delBtn.type = "button";
+          delBtn.addEventListener("click", function () {
+            d.secrets.splice(idx, 1);
+            renderApp();
+          });
+          group.appendChild(delBtn);
+        }
+        view.appendChild(group);
+      });
+
+      const addSecBtn = makeEl("button", "btn-add", "+ Aggiungi codice o tessera");
+      addSecBtn.type = "button";
+      addSecBtn.addEventListener("click", function () {
+        d.secrets.push({ id: String(Date.now()), label: "", value: "" });
+        renderApp();
+      });
+      view.appendChild(addSecBtn);
+
+      view.appendChild(makeEl("div", "section-title", "3. Appuntamenti"));
+      d.appointments.forEach(function (app, idx) {
+        const group = makeEl("div", "group-box");
+        addLabeledInput(group, "Titolo impegno #" + (idx + 1), "text", app.title, function (v) { app.title = v; });
+        addLabeledInput(group, "Data (AAAA-MM-GG)", "date", app.dateISO, function (v) { app.dateISO = v; });
+        addLabeledInput(group, "Ora", "text", app.time, function (v) { app.time = v; });
+        addLabeledInput(group, "Luogo", "text", app.place, function (v) { app.place = v; });
+        addLabeledInput(group, "Note (es. documenti o digiuno)", "text", app.notes, function (v) { app.notes = v; });
+        const delAppBtn = makeEl("button", "btn-remove", "🗑️ Elimina appuntamento");
+        delAppBtn.type = "button";
+        delAppBtn.addEventListener("click", function () {
+          d.appointments.splice(idx, 1);
+          renderApp();
+        });
+        group.appendChild(delAppBtn);
+        view.appendChild(group);
+      });
+
+      const addAppBtn = makeEl("button", "btn-add", "+ Aggiungi appuntamento");
+      addAppBtn.type = "button";
+      addAppBtn.addEventListener("click", function () {
+        d.appointments.push({
+          id: String(Date.now()),
+          title: "",
+          dateISO: getTomorrowISO(),
+          time: "10:00",
+          place: "",
+          notes: ""
+        });
+        renderApp();
+      });
+      view.appendChild(addAppBtn);
+
+      const saveBtn = makeEl("button", "btn-save", "💾 SALVA E TORNA ALL'APP");
+      saveBtn.type = "button";
+      saveBtn.addEventListener("click", function () {
+        const cleaned = {
+          addressStreet: d.addressStreet,
+          addressDetails: d.addressDetails,
+          contactName: d.contactName,
+          contactPhone: d.contactPhone,
+          secrets: d.secrets.filter(function (s) {
+            return (s.label || "").trim() !== "" || (s.value || "").trim() !== "";
+          }),
+          appointments: d.appointments
+        };
+        saveStoredData(cleaned);
+        goTo("HOME");
+      });
+      view.appendChild(saveBtn);
+
+      const cancelBtn = makeEl("button", "btn-cancel", "Annulla");
+      cancelBtn.type = "button";
+      cancelBtn.addEventListener("click", function () { goTo("HOME"); });
+      view.appendChild(cancelBtn);
+
+      container.appendChild(view);
+    }
+
+    function renderApp() {
+      const root = document.getElementById("app");
+      if (!root) return;
+      root.textContent = "";
+
+      if (appState.screen === "HOME") renderHomeView(root);
+      else if (appState.screen === "ADDRESS") renderAddressView(root);
+      else if (appState.screen === "SECRETS") renderSecretsView(root);
+      else if (appState.screen === "APPOINTMENTS") renderAppointmentsView(root);
+      else if (appState.screen === "EDIT") renderEditView(root);
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>

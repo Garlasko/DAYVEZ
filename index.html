@@ -8,8 +8,6 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#F8FAFC" />
   <title>DayVez!!</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
   <style>
     * {
       box-sizing: border-box;
@@ -513,3 +511,366 @@
     }
 
     function hideSecretNow() {
+      clearSecretTimer();
+      appState.unlockedId = null;
+      renderApp();
+    }
+
+    function getUpcomingAppointments() {
+      const today = getTodayISO();
+      return (appState.data.appointments || [])
+        .filter(function (a) { return (a.dateISO || "") >= today; })
+        .sort(function (a, b) {
+          const ka = (a.dateISO || "") + " " + (a.time || "");
+          const kb = (b.dateISO || "") + " " + (b.time || "");
+          return ka.localeCompare(kb);
+        });
+    }
+
+    function goTo(screenName) {
+      stopSpeech();
+      if (appState.unlockedId && screenName !== "SECRETS") {
+        clearSecretTimer();
+        appState.unlockedId = null;
+      }
+      if (screenName === "APPOINTMENTS") {
+        appState.showAllAppointments = false;
+      }
+      if (screenName === "EDIT") {
+        appState.draft = cloneData(appState.data);
+      } else {
+        appState.draft = null;
+      }
+      appState.screen = screenName;
+      renderApp();
+      window.scrollTo(0, 0);
+    }
+
+    function makeEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (typeof text === "string") el.textContent = text;
+      return el;
+    }
+
+    function makeBackButton() {
+      const btn = makeEl("button", "btn btn-back", "⬅ TORNA ALL'INIZIO");
+      btn.type = "button";
+      btn.addEventListener("click", function () { goTo("HOME"); });
+      return btn;
+    }
+
+    function renderHomeView(container) {
+      const header = makeEl("div", "header");
+      const iconImg = makeEl("img", "app-icon-img");
+      iconImg.src = SVG_DATA_URI;
+      iconImg.alt = "DayVez!!";
+      const title = makeEl("h1", "header-title", "DayVez!!");
+      const subtitle = makeEl("p", "header-subtitle", "Tocca ciò che ti serve");
+      header.appendChild(iconImg);
+      header.appendChild(title);
+      header.appendChild(subtitle);
+
+      const startLongPress = function () {
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(function () { goTo("EDIT"); }, 2200);
+      };
+      const cancelLongPress = function () { clearTimeout(longPressTimer); };
+      header.addEventListener("mousedown", startLongPress);
+      header.addEventListener("touchstart", startLongPress, { passive: true });
+      header.addEventListener("mouseup", cancelLongPress);
+      header.addEventListener("mouseleave", cancelLongPress);
+      header.addEventListener("touchend", cancelLongPress);
+      header.addEventListener("touchcancel", cancelLongPress);
+
+      const grid = makeEl("div", "grid");
+
+      const cardAddr = makeEl("button", "big-card card-blue");
+      cardAddr.type = "button";
+      cardAddr.appendChild(makeEl("span", "card-icon", "🏠"));
+      cardAddr.appendChild(makeEl("span", "card-title", "IL MIO INDIRIZZO"));
+      cardAddr.appendChild(makeEl("span", "card-hint", "Via, piano e citofono"));
+      cardAddr.addEventListener("click", function () { goTo("ADDRESS"); });
+
+      const cardSec = makeEl("button", "big-card card-green");
+      cardSec.type = "button";
+      cardSec.appendChild(makeEl("span", "card-icon", "💳"));
+      cardSec.appendChild(makeEl("span", "card-title", "CODICI E TESSERE"));
+      cardSec.appendChild(makeEl("span", "card-hint", "Protetti con nascondimento"));
+      cardSec.addEventListener("click", function () { goTo("SECRETS"); });
+
+      const upcoming = getUpcomingAppointments();
+      const nextApp = upcoming[0];
+      const appHint = nextApp
+        ? formatFriendlyDate(nextApp.dateISO) + " ore " + (nextApp.time || "")
+        : "Nessun impegno in programma";
+
+      const cardApp = makeEl("button", "big-card card-orange");
+      cardApp.type = "button";
+      cardApp.appendChild(makeEl("span", "card-icon", "📅"));
+      cardApp.appendChild(makeEl("span", "card-title", "APPUNTAMENTI"));
+      cardApp.appendChild(makeEl("span", "card-hint", appHint));
+      cardApp.addEventListener("click", function () { goTo("APPOINTMENTS"); });
+
+      const cleanPhone = (appState.data.contactPhone || "").replace(/\s+/g, "");
+      const cardCall = makeEl("a", "big-card card-red");
+      cardCall.href = "tel:" + cleanPhone;
+      cardCall.appendChild(makeEl("span", "card-icon", "📞"));
+      cardCall.appendChild(makeEl("span", "card-title", "CHIAMA " + (appState.data.contactName || "AIUTO").toUpperCase()));
+      cardCall.appendChild(makeEl("span", "card-hint", "Tocca per telefonare subito"));
+
+      grid.appendChild(cardAddr);
+      grid.appendChild(cardSec);
+      grid.appendChild(cardApp);
+      grid.appendChild(cardCall);
+
+      container.appendChild(header);
+      container.appendChild(grid);
+    }
+
+    function renderAddressView(container) {
+      const view = makeEl("div", "detail-view");
+      view.appendChild(makeEl("p", "detail-label", "IL MIO INDIRIZZO DI CASA"));
+
+      const box = makeEl("div", "info-box");
+      box.appendChild(makeEl("p", "huge-text", appState.data.addressStreet || ""));
+      box.appendChild(makeEl("div", "divider"));
+      box.appendChild(makeEl("p", "medium-text", appState.data.addressDetails || ""));
+      view.appendChild(box);
+
+      const bottom = makeEl("div");
+      const speakBtn = makeEl("button", "btn btn-primary", "🔊 LEGGI AD ALTA VOCE");
+      speakBtn.type = "button";
+      speakBtn.addEventListener("click", function () {
+        speakItalian("Il mio indirizzo è: " + appState.data.addressStreet + ". " + appState.data.addressDetails);
+      });
+      bottom.appendChild(speakBtn);
+      bottom.appendChild(makeBackButton());
+      view.appendChild(bottom);
+
+      container.appendChild(view);
+    }
+
+    function renderSecretsView(container) {
+      const view = makeEl("div", "detail-view");
+      view.appendChild(makeEl("p", "detail-label", "CODICI E DOCUMENTI PROTETTI"));
+
+      const list = makeEl("div", "secret-list");
+      const secrets = appState.data.secrets || [];
+
+      if (secrets.length === 0) {
+        const emptyBox = makeEl("div", "info-box");
+        emptyBox.appendChild(makeEl("p", "medium-text", "Nessun codice inserito"));
+        list.appendChild(emptyBox);
+      } else {
+        secrets.forEach(function (item) {
+          const card = makeEl("div", "secret-card");
+          card.appendChild(makeEl("div", "secret-title", (item.label || "CODICE").toUpperCase()));
+
+          if (appState.unlockedId === item.id) {
+            const val = item.value || "";
+            const displayVal = val.length <= 6 ? val.split("").join("  ") : val;
+            card.appendChild(makeEl("div", "secret-value", displayVal));
+            card.appendChild(makeEl("div", "timer-text", "Si nasconde tra " + appState.countdown + " secondi"));
+
+            const hideBtn = makeEl("button", "btn btn-dark", "🙈 NASCONDI SUBITO");
+            hideBtn.type = "button";
+            hideBtn.addEventListener("click", hideSecretNow);
+            card.appendChild(hideBtn);
+          } else {
+            card.appendChild(makeEl("div", "pin-hidden", "•  •  •  •"));
+            const showBtn = makeEl("button", "btn btn-green", "🔓 MOSTRA CODICE");
+            showBtn.type = "button";
+            showBtn.addEventListener("click", function () { startSecretTimer(item.id); });
+            card.appendChild(showBtn);
+          }
+          list.appendChild(card);
+        });
+      }
+
+      view.appendChild(list);
+      view.appendChild(makeBackButton());
+      container.appendChild(view);
+    }
+
+    function renderAppointmentsView(container) {
+      const view = makeEl("div", "detail-view");
+      view.appendChild(
+        makeEl("p", "detail-label", appState.showAllAppointments ? "TUTTI I PROSSIMI IMPEGNI" : "PROSSIMO APPUNTAMENTO")
+      );
+
+      const list = makeEl("div", "secret-list");
+      const upcoming = getUpcomingAppointments();
+      const visible = appState.showAllAppointments ? upcoming : upcoming.slice(0, 1);
+
+      if (visible.length === 0) {
+        const emptyBox = makeEl("div", "info-box");
+        emptyBox.appendChild(makeEl("p", "huge-text", "Nessun appuntamento in programma"));
+        list.appendChild(emptyBox);
+      } else {
+        visible.forEach(function (app) {
+          const box = makeEl("div", "info-box");
+          box.appendChild(makeEl("div", "badge", formatFriendlyDate(app.dateISO) + " • ORE " + (app.time || "")));
+          box.appendChild(makeEl("p", "huge-text", app.title || ""));
+          box.appendChild(makeEl("div", "divider"));
+          box.appendChild(makeEl("p", "medium-text", "📍 " + (app.place || "")));
+          if (app.notes) {
+            box.appendChild(makeEl("div", "note-box", "📝 " + app.notes));
+          }
+          const speakBtn = makeEl("button", "btn btn-primary", "🔊 LEGGI AD ALTA VOCE");
+          speakBtn.type = "button";
+          speakBtn.addEventListener("click", function () {
+            speakItalian(
+              "Appuntamento " + formatFriendlyDate(app.dateISO) + " alle " + (app.time || "") + ": " + (app.title || "") + ". Presso " + (app.place || "") + ". " + (app.notes || "")
+            );
+          });
+          box.appendChild(speakBtn);
+          list.appendChild(box);
+        });
+      }
+
+      view.appendChild(list);
+
+      const bottom = makeEl("div");
+      if (upcoming.length > 1) {
+        const toggleText = appState.showAllAppointments
+          ? "MOSTRA SOLO IL PROSSIMO"
+          : "VEDI ANCHE I SUCCESSIVI (" + (upcoming.length - 1) + ")";
+        const toggleBtn = makeEl("button", "btn btn-secondary", toggleText);
+        toggleBtn.type = "button";
+        toggleBtn.addEventListener("click", function () {
+          appState.showAllAppointments = !appState.showAllAppointments;
+          renderApp();
+        });
+        bottom.appendChild(toggleBtn);
+      }
+      bottom.appendChild(makeBackButton());
+      view.appendChild(bottom);
+
+      container.appendChild(view);
+    }
+
+    function addLabeledInput(parent, labelText, inputType, value, onChangeFn) {
+      parent.appendChild(makeEl("label", "field-label", labelText));
+      const inp = makeEl("input", "input");
+      inp.type = inputType;
+      inp.value = value || "";
+      inp.addEventListener("input", function (ev) { onChangeFn(ev.target.value); });
+      parent.appendChild(inp);
+    }
+
+    function renderEditView(container) {
+      const d = appState.draft;
+      const view = makeEl("div", "edit-view");
+
+      view.appendChild(makeEl("h2", "edit-title", "⚙️ Area Modifica / Familiare"));
+      view.appendChild(
+        makeEl("p", "edit-sub", "Aggiorna i dati qui sotto e tocca Salva. Nella schermata principale l'utente vedrà solo pulsanti grandi.")
+      );
+
+      view.appendChild(makeEl("div", "section-title", "1. Casa e Contatto Rapido"));
+      addLabeledInput(view, "Indirizzo (Via, Civico, Città)", "text", d.addressStreet, function (v) { d.addressStreet = v; });
+      addLabeledInput(view, "Dettagli casa (Scala, Piano, Citofono)", "text", d.addressDetails, function (v) { d.addressDetails = v; });
+      addLabeledInput(view, "Nome Contatto Chiamata", "text", d.contactName, function (v) { d.contactName = v; });
+      addLabeledInput(view, "Numero Telefono", "tel", d.contactPhone, function (v) { d.contactPhone = v; });
+
+      view.appendChild(makeEl("div", "section-title", "2. Codici e Tessere"));
+      d.secrets.forEach(function (sec, idx) {
+        const group = makeEl("div", "group-box");
+        addLabeledInput(group, "Nome tessera o codice #" + (idx + 1), "text", sec.label, function (v) { sec.label = v; });
+        addLabeledInput(group, "Codice o valore", "text", sec.value, function (v) { sec.value = v; });
+        if (d.secrets.length > 1) {
+          const delBtn = makeEl("button", "btn-remove", "🗑️ Elimina codice");
+          delBtn.type = "button";
+          delBtn.addEventListener("click", function () {
+            d.secrets.splice(idx, 1);
+            renderApp();
+          });
+          group.appendChild(delBtn);
+        }
+        view.appendChild(group);
+      });
+
+      const addSecBtn = makeEl("button", "btn-add", "+ Aggiungi codice o tessera");
+      addSecBtn.type = "button";
+      addSecBtn.addEventListener("click", function () {
+        d.secrets.push({ id: String(Date.now()), label: "", value: "" });
+        renderApp();
+      });
+      view.appendChild(addSecBtn);
+
+      view.appendChild(makeEl("div", "section-title", "3. Appuntamenti"));
+      d.appointments.forEach(function (app, idx) {
+        const group = makeEl("div", "group-box");
+        addLabeledInput(group, "Titolo impegno #" + (idx + 1), "text", app.title, function (v) { app.title = v; });
+        addLabeledInput(group, "Data (AAAA-MM-GG)", "date", app.dateISO, function (v) { app.dateISO = v; });
+        addLabeledInput(group, "Ora", "text", app.time, function (v) { app.time = v; });
+        addLabeledInput(group, "Luogo", "text", app.place, function (v) { app.place = v; });
+        addLabeledInput(group, "Note (es. documenti o digiuno)", "text", app.notes, function (v) { app.notes = v; });
+        const delAppBtn = makeEl("button", "btn-remove", "🗑️ Elimina appuntamento");
+        delAppBtn.type = "button";
+        delAppBtn.addEventListener("click", function () {
+          d.appointments.splice(idx, 1);
+          renderApp();
+        });
+        group.appendChild(delAppBtn);
+        view.appendChild(group);
+      });
+
+      const addAppBtn = makeEl("button", "btn-add", "+ Aggiungi appuntamento");
+      addAppBtn.type = "button";
+      addAppBtn.addEventListener("click", function () {
+        d.appointments.push({
+          id: String(Date.now()),
+          title: "",
+          dateISO: getTomorrowISO(),
+          time: "10:00",
+          place: "",
+          notes: ""
+        });
+        renderApp();
+      });
+      view.appendChild(addAppBtn);
+
+      const saveBtn = makeEl("button", "btn-save", "💾 SALVA E TORNA ALL'APP");
+      saveBtn.type = "button";
+      saveBtn.addEventListener("click", function () {
+        const cleaned = {
+          addressStreet: d.addressStreet,
+          addressDetails: d.addressDetails,
+          contactName: d.contactName,
+          contactPhone: d.contactPhone,
+          secrets: d.secrets.filter(function (s) {
+            return (s.label || "").trim() !== "" || (s.value || "").trim() !== "";
+          }),
+          appointments: d.appointments
+        };
+        saveStoredData(cleaned);
+        goTo("HOME");
+      });
+      view.appendChild(saveBtn);
+
+      const cancelBtn = makeEl("button", "btn-cancel", "Annulla");
+      cancelBtn.type = "button";
+      cancelBtn.addEventListener("click", function () { goTo("HOME"); });
+      view.appendChild(cancelBtn);
+
+      container.appendChild(view);
+    }
+
+    function renderApp() {
+      const root = document.getElementById("app");
+      if (!root) return;
+      root.textContent = "";
+
+      if (appState.screen === "HOME") renderHomeView(root);
+      else if (appState.screen === "ADDRESS") renderAddressView(root);
+      else if (appState.screen === "SECRETS") renderSecretsView(root);
+      else if (appState.screen === "APPOINTMENTS") renderAppointmentsView(root);
+      else if (appState.screen === "EDIT") renderEditView(root);
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
